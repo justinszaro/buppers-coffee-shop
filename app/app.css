@@ -181,3 +181,25 @@
 .animate-bpulse {
   animation: bpulse 1.6s infinite;
 }
+/* Holiday string lights twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px currentColor; }
+  50% { opacity: 0.55; box-shadow: 0 0 2px currentColor; }
+}
+.animate-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle {
+    animation: none;
+  }
+}
+
+/* Holiday snowfall; each flake sets its own --drift, duration and delay */
+@keyframes snowfall {
+  0% { transform: translate(0, -10px); }
+  100% { transform: translate(var(--drift), 110vh); }
+}
+.animate-snowfall {
+  animation: snowfall linear infinite;
+}
