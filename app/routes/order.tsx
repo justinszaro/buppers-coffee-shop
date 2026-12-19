@@ -71,6 +71,13 @@ export default function Order() {
 
       {/* Drink grid + cart */}
       <div className="max-w-[1160px] mx-auto px-7 pb-20 grid grid-cols-[1fr_372px] gap-8 items-start max-[980px]:grid-cols-1 max-[520px]:px-[18px]">
+        {/* Cart */}
+        <Cart
+          items={items}
+          onRemove={(uid) => setItems((prev) => prev.filter((i) => i.uid !== uid))}
+          onPlaced={setPlaced}
+        />
+
         {/* Drinks grid */}
         <div className="grid grid-cols-2 gap-[18px] max-[640px]:grid-cols-1">
           {loading
@@ -84,13 +91,6 @@ export default function Order() {
                 <DrinkCard key={d.drinkId} drink={d} onSelect={() => setActive(d)} />
               ))}
         </div>
-
-        {/* Cart */}
-        <Cart
-          items={items}
-          onRemove={(uid) => setItems((prev) => prev.filter((i) => i.uid !== uid))}
-          onPlaced={setPlaced}
-        />
       </div>
 
       {/* Customizer modal */}

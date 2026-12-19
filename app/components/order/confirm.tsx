@@ -58,7 +58,7 @@ export function Confirm({
               </div>
             ))}
 
-            <div className="flex gap-3 mt-[26px]">
+            <div className="flex sm:flex-row flex-col gap-3 mt-[26px]">
               <Button
                 variant="outline"
                 className="flex-1 rounded-full font-semibold text-base px-[26px] py-[14px] h-auto border-line text-ink"
